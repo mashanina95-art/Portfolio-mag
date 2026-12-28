@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Александр: сайты для малого бизнеса</title>
+<meta name="claude:search" content="Портфолио Александра: тёмная страница с золотыми акцентами. Показывает учебный сайт киоска шаурмы в макете телефона, мини-демо с перетаскиванием, этапы работы и калькулятор стоимости с письмом на почту.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f1014;--card:#191b21;--ink:#f4efe4;--gold:#e3b96b;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Manrope,system-ui,sans-serif}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;line-height:1.15;font-weight:700}
+h3{font-size:1.5rem}
+h2{font-size:clamp(2.1rem,7vw,3.4rem);color:var(--gold);margin:0 0 28px}
+section,header{max-width:980px;margin:auto;padding:80px 22px}
+header{min-height:88vh;display:flex;flex-direction:column;justify-content:center}
+#glow{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px;border-radius:50%;background:radial-gradient(#e3b96b30,transparent 65%);pointer-events:none;translate:50vw 30vh;transition:translate .5s ease-out}
+h1{font-size:clamp(3.4rem,17vw,9rem);margin:0}
+h1 span{display:inline-block;animation:up .8s both;color:var(--gold)}
+@keyframes up{from{opacity:0;translate:0 60px;rotate:8deg}}
+.btn{display:inline-block;justify-self:start;align-self:flex-start;padding:14px 30px;border-radius:40px;background:linear-gradient(120deg,#f3d79b,#c4934a);color:#17130a;font-weight:700;text-decoration:none}
+.phone{width:250px;height:500px;margin:auto;border:9px solid #2c2f38;border-radius:40px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;background:#151b2b;box-shadow:0 30px 70px #000a,0 0 0 1px #e3b96b55}
+.phone{position:relative;background:#151b2b}
+.phone iframe{width:390px;height:810px;border:0;transform:scale(.595);transform-origin:0 0}
+#folder{display:block;position:relative;width:230px;height:160px;margin:0 auto;padding:0;border:0;border-radius:6px 18px 18px 18px;background:#8d672e;cursor:pointer;perspective:600px}
+#folder::before{content:"";position:absolute;left:0;top:-22px;width:100px;height:24px;border-radius:14px 14px 0 0;background:#8d672e}
+.paper,.front{position:absolute;left:0;right:0;bottom:0;transition:.6s}
+.paper{height:130px;margin:0 16px;background:#f4efe4;border-radius:8px}
+.front{height:128px;border-radius:14px 14px 18px 18px;background:linear-gradient(140deg,#f3d79b,#b88a43);color:#17130a;font:700 1.7rem/128px 'Cormorant Garamond',serif;transform-origin:bottom;box-shadow:0 -6px 20px #0006}
+#folder[aria-expanded=true] .front{transform:rotateX(-38deg)}
+#folder[aria-expanded=true] .paper{translate:0 -28px}
+#shelf{display:flex;flex-wrap:wrap;justify-content:center;gap:36px}
+.work{width:268px;text-align:center;animation:fly .8s cubic-bezier(.2,.9,.3,1.3) both}
+@keyframes fly{from{opacity:0;translate:0 -220px;scale:.15;rotate:-14deg}}
+#pita{width:220px;height:220px;margin:0 auto 20px;border-radius:50%;background:#efd29a;position:relative;box-shadow:inset 0 0 30px #c9934e}
+#pita b{position:absolute;width:30px;height:12px;border-radius:8px;animation:up .4s both}
+.chips{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.chip{width:84px;height:84px;border-radius:50%;border:6px solid #fff;background:var(--c);color:#111;font:700 14px Manrope,sans-serif;cursor:grab;touch-action:none;user-select:none}
+.steps{position:relative;padding-left:36px}
+.steps::before,#line{content:"";position:absolute;left:8px;top:0;width:3px;height:100%;background:#333844}
+#line{background:var(--gold);height:0}
+.steps div{margin-bottom:34px}
+label{display:flex;justify-content:space-between;gap:12px;padding:15px 18px;margin-bottom:10px;border-radius:16px;background:var(--card);border:1px solid #e3b96b33;cursor:pointer}
+input{accent-color:var(--gold);margin-right:10px}
+#total{font:700 2.8rem 'Cormorant Garamond',Georgia,serif;color:var(--gold)}
+.rv{opacity:0;translate:0 50px;transition:opacity .9s,translate .9s}
+.rv.in{opacity:1;translate:0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="glow" aria-hidden="true"></div>
+<header>
+<p>Сайты, боты и реклама для малого бизнеса</p>
+<h1 id="name" aria-label="Александр">Александр</h1>
+<p>Делаю с помощью ИИ страницы, которые хочется долистать до конца.</p>
+<a class="btn" href="#calc">Рассчитать стоимость</a>
+</header>
+<section id="work">
+<h2>Работы</h2>
+<button id="folder" aria-expanded="false" aria-controls="shelf"><span class="paper"></span><span class="front">Мои сайты</span></button>
+<p style="text-align:center"><small>Нажмите на папку. Сайты в телефонах настоящие, их можно листать.</small></p>
+<div id="shelf"></div>
+</section>
+<section>
+<h2>Попробуйте сами</h2>
+<p id="hint" aria-live="polite">Перетащите начинку на лаваш или просто нажмите на неё.</p>
+<div id="pita"></div>
+<div class="chips" id="chips"></div>
+</section>
+<section>
+<h2>Как я работаю</h2>
+<div class="steps" id="steps"><div id="line"></div>
+<div><h3>1. Разговор</h3>Узнаю, чем вы занимаетесь и что нужно получить от сайта.</div>
+<div><h3>2. Прототип</h3>Показываю черновик, который можно потрогать.</div>
+<div><h3>3. Правки</h3>Доводим тексты, фото и детали.</div>
+<div><h3>4. Запуск</h3>Выкладываю сайт и объясняю, как им пользоваться.</div>
+</div>
+</section>
+<section id="calc">
+<h2>Сколько это стоит</h2>
+<div id="prices"></div>
+<p id="total" aria-live="polite"></p>
+<p>Цены примерные и зависят от объёма контента и задач. Рекламный бюджет оплачивается отдельно.</p>
+<a class="btn" id="write" href="#">Написать мне</a>
+<p>mashanin.a95@gmail.com</p>
+</section>
+<script>
+const $=id=>document.getElementById(id);
+// МОИ РАБОТЫ: чтобы добавить сайт, скопируйте строку в скобках {} и поменяйте
+const WORKS=[
+ {title:'Шаурма у угла',text:'Учебный проект: меню, конструктор, расчёт цены и звуки.',page:'shaurma.html',link:'shaurma.html'},
+];
+// МОИ ЦЕНЫ: название и число
+const PRICES=[
+ ['Сайт-визитка',10000],
+ ['Лендинг с интерактивом',20000],
+ ['Доработки сайта',2000],
+ ['Телеграм-бот',8000],
+ ['Настройка Директа',7000],
+ ['Ведение Директа, месяц',10000],
+];
+$('prices').innerHTML=PRICES.map(([n,v],i)=>`<label><span><input type="checkbox" value="${v}" data-n="${n}"${i?'':' checked'}>${n}</span><b>от ${v.toLocaleString('ru-RU')} ₽</b></label>`).join('');
+$('folder').onclick=()=>{
+ const open=$('folder').getAttribute('aria-expanded')!=='true';
+ $('folder').setAttribute('aria-expanded',open);
+ $('shelf').innerHTML=open?WORKS.map((w,i)=>`<article class="work" style="animation-delay:${i*150}ms"><div class="phone"><iframe src="${w.page}" title="${w.title}"></iframe></div><h3>${w.title}</h3><p>${w.text}</p><a class="btn" href="${w.link}" target="_blank" rel="noopener">Открыть сайт →</a></article>`).join(''):'';
+};
+$('name').innerHTML=[...'Александр'].map((c,i)=>`<span aria-hidden="true" style="animation-delay:${i*90}ms">${c}</span>`).join('');
+addEventListener('pointermove',e=>$('glow').style.translate=e.clientX+'px '+e.clientY+'px');
+
+const add=(color,name)=>{
+ if($('pita').children.length>60)$('pita').replaceChildren();
+ for(let i=0;i<8;i++){const b=document.createElement('b');b.style.cssText=`background:${color};left:${18+Math.random()*52}%;top:${18+Math.random()*58}%;rotate:${Math.random()*180}deg;box-shadow:0 2px 4px #0006`;$('pita').append(b)}
+ $('hint').textContent='Добавлено: '+name.toLowerCase()+'. Такой конструктор можно сделать и для вашего товара.';
+};
+[['Курица','#c9772e'],['Сыр','#ffd83d'],['Томат','#e2412f'],['Огурец','#7fbf4d']].forEach(([n,c])=>{
+ const b=document.createElement('button');b.className='chip';b.textContent=n;b.style.setProperty('--c',c);
+ let x,y;
+ b.onpointerdown=e=>{x=e.clientX;y=e.clientY;b.setPointerCapture(e.pointerId);b.onpointermove=m=>b.style.translate=(m.clientX-x)+'px '+(m.clientY-y)+'px'};
+ b.onpointerup=e=>{
+  const r=$('pita').getBoundingClientRect(),tap=Math.hypot(e.clientX-x,e.clientY-y)<8;
+  if(tap||(e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom))add(c,n);
+  b.onpointermove=null;b.style.translate='';
+ };
+ b.onpointercancel=()=>{b.onpointermove=null;b.style.translate=''};
+ b.onclick=e=>{if(e.detail===0)add(c,n)};
+ $('chips').append(b);
+});
+
+const part=el=>{const r=el.getBoundingClientRect();return Math.min(1,Math.max(0,(innerHeight*.8-r.top)/(r.height+innerHeight*.2)))};
+const scroll=()=>{
+ $('line').style.height=part($('steps'))*100+'%';
+};
+addEventListener('scroll',scroll,{passive:true});scroll();
+
+const calc=()=>{
+ const on=[...document.querySelectorAll('input:checked')];
+ const sum=on.reduce((a,i)=>a+ +i.value,0).toLocaleString('ru-RU');
+ $('total').textContent='от '+sum+' ₽';
+ const body=`Здравствуйте, Александр! Интересует: ${on.map(i=>i.dataset.n).join(', ')||'консультация'}. Ориентир: от ${sum} ₽.`;
+ $('write').href='mailto:mashanin.a95@gmail.com?subject='+encodeURIComponent('Заказ с портфолио')+'&body='+encodeURIComponent(body);
+};
+document.querySelectorAll('input').forEach(i=>i.onchange=calc);calc();
+
+if('IntersectionObserver' in window){
+ const io=new IntersectionObserver(l=>l.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.08});
+ document.querySelectorAll('section').forEach(s=>{s.classList.add('rv');io.observe(s)});
+}
+</script>
+</body>
+</html>
