@@ -105,25 +105,6 @@ $('folder').onclick=()=>{
 $('name').innerHTML=[...'Александр'].map((c,i)=>`<span aria-hidden="true" style="animation-delay:${i*90}ms">${c}</span>`).join('');
 addEventListener('pointermove',e=>$('glow').style.translate=e.clientX+'px '+e.clientY+'px');
 
-const add=(color,name)=>{
- if($('pita').children.length>60)$('pita').replaceChildren();
- for(let i=0;i<8;i++){const b=document.createElement('b');b.style.cssText=`background:${color};left:${18+Math.random()*52}%;top:${18+Math.random()*58}%;rotate:${Math.random()*180}deg;box-shadow:0 2px 4px #0006`;$('pita').append(b)}
- $('hint').textContent='Добавлено: '+name.toLowerCase()+'. Такой конструктор можно сделать и для вашего товара.';
-};
-[['Курица','#c9772e'],['Сыр','#ffd83d'],['Томат','#e2412f'],['Огурец','#7fbf4d']].forEach(([n,c])=>{
- const b=document.createElement('button');b.className='chip';b.textContent=n;b.style.setProperty('--c',c);
- let x,y;
- b.onpointerdown=e=>{x=e.clientX;y=e.clientY;b.setPointerCapture(e.pointerId);b.onpointermove=m=>b.style.translate=(m.clientX-x)+'px '+(m.clientY-y)+'px'};
- b.onpointerup=e=>{
-  const r=$('pita').getBoundingClientRect(),tap=Math.hypot(e.clientX-x,e.clientY-y)<8;
-  if(tap||(e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom))add(c,n);
-  b.onpointermove=null;b.style.translate='';
- };
- b.onpointercancel=()=>{b.onpointermove=null;b.style.translate=''};
- b.onclick=e=>{if(e.detail===0)add(c,n)};
- $('chips').append(b);
-});
-
 const part=el=>{const r=el.getBoundingClientRect();return Math.min(1,Math.max(0,(innerHeight*.8-r.top)/(r.height+innerHeight*.2)))};
 const scroll=()=>{
  $('line').style.height=part($('steps'))*100+'%';
