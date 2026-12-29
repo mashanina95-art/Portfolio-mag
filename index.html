@@ -65,12 +65,6 @@ input{accent-color:var(--gold);margin-right:10px}
 <div id="shelf"></div>
 </section>
 <section>
-<h2>Попробуйте сами</h2>
-<p id="hint" aria-live="polite">Перетащите начинку на лаваш или просто нажмите на неё.</p>
-<div id="pita"></div>
-<div class="chips" id="chips"></div>
-</section>
-<section>
 <h2>Как я работаю</h2>
 <div class="steps" id="steps"><div id="line"></div>
 <div><h3>1. Разговор</h3>Узнаю, чем вы занимаетесь и что нужно получить от сайта.</div>
@@ -95,12 +89,12 @@ const WORKS=[
 ];
 // МОИ ЦЕНЫ: название и число
 const PRICES=[
- ['Сайт-визитка',10000],
- ['Лендинг с интерактивом',20000],
- ['Доработки сайта',2000],
- ['Телеграм-бот',8000],
- ['Настройка Директа',7000],
- ['Ведение Директа, месяц',10000],
+ ['Сайт-визитка',10000₽],
+ ['Лендинг с интерактивом',20000₽],
+ ['Доработки сайта',2000₽],
+ ['Телеграм-бот',5000₽],
+ ['Настройка Директа',10.000₽],
+ ['Ведение Директа, месяц',10000₽],
 ];
 $('prices').innerHTML=PRICES.map(([n,v],i)=>`<label><span><input type="checkbox" value="${v}" data-n="${n}"${i?'':' checked'}>${n}</span><b>от ${v.toLocaleString('ru-RU')} ₽</b></label>`).join('');
 $('folder').onclick=()=>{
